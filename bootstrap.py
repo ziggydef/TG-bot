@@ -7,7 +7,7 @@ import lzma
 
 ROOT = Path(__file__).resolve().parent
 PAYLOAD = ROOT / "bootstrap-payload"
-names = [f"part{i:02d}.txt" for i in range(6)] + ["part06b.txt"] + [f"part{i:02d}.txt" for i in range(7, 11)]
+names = [f"part{i:02d}.txt" for i in range(6)] + ["part06a.txt", "part06b.txt"] + [f"part{i:02d}.txt" for i in range(7, 11)]
 encoded = "".join((PAYLOAD / name).read_text(encoding="ascii").strip() for name in names)
 files = json.loads(lzma.decompress(base64.b64decode(encoded)).decode("utf-8"))
 for relative_path, item in files.items():
