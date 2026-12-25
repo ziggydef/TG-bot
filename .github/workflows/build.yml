@@ -19,8 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
       - run: cd backend && npm install --package-lock-only && npm ci && npm test
       - run: docker build -t nexus-backend:ci backend
   android:
